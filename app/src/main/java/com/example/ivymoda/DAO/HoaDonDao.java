@@ -11,6 +11,9 @@ public interface HoaDonDao {
     @Query("SELECT * FROM HoaDon WHERE maTaiKhoan = :maTaiKhoan ORDER BY ngayTao DESC")
     List<HoaDon> getByTaiKhoan(int maTaiKhoan);
 
+    @Query("SELECT * FROM HoaDon WHERE orderCode = :orderCode LIMIT 1")
+    HoaDon getHoaDonByOrderCode(int orderCode);
+
     @Insert
     void insert(HoaDon hd);
 
@@ -19,4 +22,10 @@ public interface HoaDonDao {
 
     @Delete
     void delete(HoaDon hd);
+
+    @Query("UPDATE HoaDon SET trangThai = :trangThai WHERE orderCode = :maHoaDon")
+    void updateTrangThai(int maHoaDon, String trangThai);
+
+    @Query("UPDATE hoadon SET trangThai = :trangThai WHERE orderCode = :orderCode")
+    void updateTrangThaiByOrderCode(int orderCode, String trangThai);
 }

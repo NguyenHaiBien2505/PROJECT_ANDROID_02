@@ -21,4 +21,7 @@ public interface GioHang_SanPhamDao {
 
     @Query("DELETE FROM GioHang_SanPham WHERE maGioHang = :maGioHang")
     void clearGioHang(int maGioHang);
+
+    @Query("SELECT * FROM GioHang_SanPham WHERE maGioHang = :maGioHang AND maSanPham = :maSanPham LIMIT 1")
+    GioHang_SanPham getByGioHangAndSanPham(int maGioHang, int maSanPham);
 }

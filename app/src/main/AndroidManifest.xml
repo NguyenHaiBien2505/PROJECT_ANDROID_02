@@ -12,6 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.IvyModa">
         <activity android:name=".MainActivity"/>
+        <activity android:name=".MainAnhActivity"/>
         <activity android:name=".Activity.ProductDetailActivity"/>
         <activity
             android:name=".LoginActivity"

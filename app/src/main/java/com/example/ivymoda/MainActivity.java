@@ -4,7 +4,6 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
-import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -21,19 +20,11 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.ivymoda.Adapter.SanPhamAdapter;
-import com.example.ivymoda.DAO.DanhMucDao;
-import com.example.ivymoda.DAO.SanPhamDao;
-import com.example.ivymoda.DAO.TaiKhoanDao;
-import com.example.ivymoda.DAO.VaiTroDao;
-import com.example.ivymoda.Entity.DanhMuc;
 import com.example.ivymoda.Entity.SanPham;
-import com.example.ivymoda.Entity.TaiKhoan;
-import com.example.ivymoda.Entity.VaiTro;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -49,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_main_long);
 
         db = AppDatabase.getDatabase(this);
 

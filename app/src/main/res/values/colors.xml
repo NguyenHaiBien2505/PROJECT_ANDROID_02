@@ -11,4 +11,6 @@
     <color name="ivy_gray">#666666</color>
     <color name="blue">#5151F6</color>
     <color name="red">#D30E0E</color>
+    <color name="brown">#A52A2A</color>
+    <color name="dark_gray">#FF000000</color>
 </resources>

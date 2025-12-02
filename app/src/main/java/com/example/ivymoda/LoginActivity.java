@@ -54,7 +54,7 @@ public class LoginActivity extends AppCompatActivity {
                 intent = new Intent(LoginActivity.this, AdminManagerActivity.class);
             } else {
                 // User: chuyển sang trang chủ xem sản phẩm
-                intent = new Intent(LoginActivity.this, MainActivity.class);
+                intent = new Intent(LoginActivity.this, MainAnhActivity.class);
             }
             
             intent.putExtra("user", user); // Truyền thông tin user nếu cần

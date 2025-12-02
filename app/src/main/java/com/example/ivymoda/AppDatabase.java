@@ -10,11 +10,19 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import com.example.ivymoda.Convert.DateConverter;
 import com.example.ivymoda.DAO.DanhMucDao;
+import com.example.ivymoda.DAO.GioHangDao;
+import com.example.ivymoda.DAO.GioHang_SanPhamDao;
+import com.example.ivymoda.DAO.HoaDonDao;
 import com.example.ivymoda.DAO.SanPhamDao;
+import com.example.ivymoda.DAO.SanPham_HoaDonDao;
 import com.example.ivymoda.DAO.TaiKhoanDao;
 import com.example.ivymoda.DAO.VaiTroDao;
 import com.example.ivymoda.Entity.DanhMuc;
+import com.example.ivymoda.Entity.GioHang;
+import com.example.ivymoda.Entity.GioHang_SanPham;
+import com.example.ivymoda.Entity.HoaDon;
 import com.example.ivymoda.Entity.SanPham;
+import com.example.ivymoda.Entity.SanPham_HoaDon;
 import com.example.ivymoda.Entity.TaiKhoan;
 import com.example.ivymoda.Entity.VaiTro;
 
@@ -23,7 +31,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.concurrent.Executors;
 
-@Database(entities = { SanPham.class, DanhMuc.class, TaiKhoan.class, VaiTro.class }, version = 2, exportSchema = false)
+@Database(entities = { SanPham.class, DanhMuc.class, TaiKhoan.class, VaiTro.class, GioHang.class, GioHang_SanPham.class, HoaDon.class, SanPham_HoaDon.class }, version = 2, exportSchema = false)
 @TypeConverters({ DateConverter.class })
 public abstract class AppDatabase extends RoomDatabase {
 
@@ -31,6 +39,10 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract DanhMucDao danhMucDao();
     public abstract TaiKhoanDao taiKhoanDao();
     public abstract VaiTroDao vaiTroDao();
+    public abstract GioHangDao gioHangDao();
+    public abstract GioHang_SanPhamDao gioHangSPDao();
+    public abstract HoaDonDao hoaDonDao();
+    public abstract SanPham_HoaDonDao sanPhamHoaDonDao();
 
     private static volatile AppDatabase INSTANCE;
 
@@ -155,4 +167,6 @@ public abstract class AppDatabase extends RoomDatabase {
     public static void destroyInstance() {
         INSTANCE = null;
     }
+
+    public abstract GioHangDao gioHangSanPhamDAO();
 }

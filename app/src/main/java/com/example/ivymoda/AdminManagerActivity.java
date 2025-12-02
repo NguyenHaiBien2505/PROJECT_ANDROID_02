@@ -77,7 +77,7 @@ public class AdminManagerActivity extends AppCompatActivity {
                     Toast.makeText(AdminManagerActivity.this, "Cập nhật thông tin", Toast.LENGTH_SHORT).show();
                     return true;
                 } else if (id == R.id.menu_logout) {
-                    Toast.makeText(AdminManagerActivity.this, "Đăng xuất", Toast.LENGTH_SHORT).show();
+                    logout();
                     return true;
                 }
                 return false;
@@ -103,5 +103,12 @@ public class AdminManagerActivity extends AppCompatActivity {
         // Mở màn hình quản lý tài khoản
         Intent intent = new Intent(AdminManagerActivity.this, UserManagerActivity.class);
         startActivity(intent);
+    }
+
+    private void logout() {
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }
